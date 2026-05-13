@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poet Advice</title>
+</head>
+<style>
+    .container-poet {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background-color: black;
+    }
+    
+    button {
+        padding: 12px 24px;
+        background: none;
+        color: cornsilk;
+        cursor: pointer;
+        font-size: 18px;
+        transition: all 0.3s;
+        border: 1px solid cornsilk;
+        border-radius: 30px;
+    }
+
+    button:hover {
+            background: cornsilk;
+            color: black;
+        }
+
+    .hidden {
+        display: none;
+    }
+
+    p {
+        color: cornsilk;
+        font-size: 20px;
+    }
+</style>
+<body>
+    <div class="container-poet">
+        <p class="hidden"></p>
+          <button>Create Advice</button>
+    </div>
+    <script>
+         const url = 'https://poetrydb.org/title/Ozymandias/lines.json'
+        const button = document.querySelector('button')
+        const p = document.querySelector('p')
+
+        button.addEventListener('click', getApi)
+
+        async function getApi() {
+            const data = await fetch(url)
+            const response = await data.json()
+            let newArray = []
+            console.log(response)
+
+            for (let i=0;  i < response[0].lines.length; i++) {
+                newArray.push(response[0].lines[i])
+            }
+            p.textContent = newArray.join('\n')
+            p.classList.remove('hidden')
+            p.style.whiteSpace = 'pre-line'
+        }
+    </script>
+</body>
+</html>
